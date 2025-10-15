@@ -18,7 +18,7 @@ export const env = {
 	SUPABASE_URL: process.env.SUPABASE_URL,
 	SUPABASE_ANON_KEY: process.env.SUPABASE_ANON_KEY,
 	OPENAI_API_KEY: process.env.OPENAI_API_KEY,
-	PORT: process.env.PORT || 5001,
+	PORT: process.env.PORT || 5002,
 	REDIS_URL: process.env.REDIS_URL || null,
 	OPENAI_TIMEOUT_MS: parseInt(process.env.OPENAI_TIMEOUT_MS || '15000', 10),
 	EMERGENCY_NUMBER: process.env.EMERGENCY_NUMBER || null, // 예: 119

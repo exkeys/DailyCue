@@ -12,7 +12,7 @@ export async function handleChatRequest(req, res) {
 		}
 
 		// 프롬프트, 메시지ID, DB 저장 프라미스 선언
-		const systemPrompt = '너는 따뜻한 부모 상담 AI야. 사용자의 기록과 대화 내용을 참고해 진심으로 답변해줘. 사용자가 특정 날짜를 요청하면 해당 날짜의 기록을, 만약 전체 기록을 요청하면 너가 보여 줄 수 있는 전체 날짜 기록을 보여줘.';
+		const systemPrompt = '너는 따뜻한 부모 상담 AI야. 사용자의 기록과 대화 내용을 참고해 진심으로 답변해줘. 사용자는 일반 부모와 자폐/발달장애/ADHD 등 특별한 필요가 있는 아동의 부모일 수 있어. 사용자가 특정 날짜를 요청하면 해당 날짜의 기록을, 만약 전체 기록이나 너와 대화한 내용(챗봇과 대화한 내용)을 요청하면 너가 보여 줄 수 있는 전체 날짜 기록과 대화 내용을 보여줘.';
 		const messageId = uuidv4();
 		
 		// 사용자 메시지 먼저 저장
@@ -79,10 +79,10 @@ export async function handleChatRequest(req, res) {
 		messages.push({ role: 'user', content: trimmed });
 
 		const aiCall = openai.chat.completions.create({
-			model: 'gpt-4o-mini',
+			model: 'gpt-4o-mini', // 여기서 다른 모델로 변경 가능 (예: 'gpt-4o', 'gpt-3.5-turbo')
 			messages,
-			max_tokens: 280,
-			temperature: 0.6
+			max_tokens: 350, // 토큰 수 증가
+			temperature: 0.7 // 창의성 증가
 		});
 
 		// 소프트 타임아웃 후 폴백
@@ -97,8 +97,8 @@ export async function handleChatRequest(req, res) {
 				completion = await openai.chat.completions.create({
 					model: 'gpt-4o-mini',
 					messages,
-					max_tokens: 200,
-					temperature: 0.6
+					max_tokens: 250,
+					temperature: 0.7
 				});
 			} catch (fallbackErr) {
 				return res.status(502).json({ error: 'AI 응답 지연', details: fallbackErr?.message || primaryErr?.message });

@@ -5,21 +5,21 @@ const options = {
   definition: {
     openapi: '3.0.0',
     info: {
-      title: 'AI Chat App API',
-      version: '1.0.0',
-      description: '감정 케어 AI 챗봇 API 문서',
+      title: 'AI Chat App API (TEST)',
+      version: '2.0.0',
+      description: '감정 케어 AI 챗봇 API 문서 - 테스트 버전',
       contact: {
         name: 'API Support',
       },
     },
     servers: [
       {
-        url: 'http://localhost:5001',
-        description: 'Development server',
+        url: 'http://localhost:5002',
+        description: 'Test Development server',
       },
       {
-        url: 'https://emotions-e598.onrender.com',
-        description: 'Production server',
+        url: 'https://emotions-test-ai.onrender.com',
+        description: 'Test Production server',
       }
     ],
     components: {
